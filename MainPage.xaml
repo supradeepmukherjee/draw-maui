@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="draw_maui.MainPage"
+             xmlns:local="clr-namespace:draw_maui"
+             x:DataType="local:MainPage">
+
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*,Auto,200" RowSpacing="10" ColumnSpacing="10">
+        <toolkit:DrawingView 
+            Lines="{Binding Lines}" 
+            LineColor="Blue" 
+            LineWidth="5" 
+            Grid.ColumnSpan="2" 
+            IsMultiLineModeEnabled="True">
+
+        </toolkit:DrawingView>
+        <Button Text="Clear" Grid.Row="1" Clicked="Clear"/>
+        <Button Text="Save" Grid.Row="1" Grid.Column="1" Clicked="Save"/>
+
+        <Image 
+            x:Name="img" 
+            WidthRequest="400" 
+            HeightRequest="200"
+            HorizontalOptions="Center"
+            Grid.Row="2"
+            Grid.ColumnSpan="2"/>
+    </Grid>
+
+</ContentPage>
